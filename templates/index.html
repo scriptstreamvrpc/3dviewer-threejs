@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Twin – Upload & Models</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Digital Twin (Flask + Three.js)</h1>
+  </header>
+
+  <section class="card">
+    <h2>Upload .glb</h2>
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".glb" required />
+      <button type="submit">Upload & View</button>
+    </form>
+    <p class="hint">Only .glb files are accepted.</p>
+  </section>
+
+  <section class="card">
+    <h2>Models</h2>
+    {% if files %}
+      <ul class="list">
+        {% for f in files %}
+          <li><a href="{{ url_for('viewer', model=f) }}">{{ f }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No models yet. Upload a .glb above.</p>
+    {% endif %}
+  </section>
+
+  <footer>
+    <small>© Digital Twin Demo</small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,301 @@
+[
+  {
+    "type": "sphere",
+    "layer": "antena",
+    "title": "Antena utama",
+    "description": "desc antena",
+    "link": "#",
+    "position": [
+      -4.065663170903639,
+      4.032168473241054,
+      0.5100452193430627
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "898509a0-c9e2-49cc-a75f-3346d230e17b"
+  },
+  {
+    "type": "sphere",
+    "layer": "antena",
+    "title": "Antena utama",
+    "description": "desc antena",
+    "link": "#",
+    "position": [
+      9.957315222923592,
+      -11.146940085993991,
+      2.976168824535382
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "7750ba35-5a9c-4d39-b485-e74bfd73a055"
+  },
+  {
+    "type": "box",
+    "layer": "antidrone",
+    "title": "Anti Drone ",
+    "description": "Device Anti Drone Sensor",
+    "link": "#",
+    "position": [
+      -4.143861514839568,
+      -4.780605362342591,
+      0.6157740660958753
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "28cd45cd-ec50-464e-8aaa-ee4b64e0c470"
+  },
+  {
+    "type": "box",
+    "layer": "Box",
+    "title": "Box Pump",
+    "description": "test Box",
+    "link": "https:test.local",
+    "position": [
+      4.330917643136148,
+      -11.946940109090805,
+      -2.2750460403655373
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "ea8246c6-867b-48a2-aa36-00a92081cd54"
+  },
+  {
+    "type": "box",
+    "layer": "Box",
+    "title": "Box Pump",
+    "description": "test Box",
+    "link": "https:test.local",
+    "position": [
+      -11.48566881550096,
+      -16.646940108423234,
+      5.941454159626566
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "64534d7d-b50b-4839-a746-42fc17b257c6"
+  },
+  {
+    "type": "box",
+    "layer": "Box",
+    "title": "Box Pump",
+    "description": "test Box",
+    "link": "https:test.local",
+    "position": [
+      -11.15030831241645,
+      -6.5593740264264575,
+      -0.9727334286704287
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "8935ff21-53d5-4477-beb4-731cad20774f"
+  },
+  {
+    "type": "sphere",
+    "layer": "Box",
+    "title": "Box Pump",
+    "description": "test Box",
+    "link": "https:test.local",
+    "position": [
+      -5.235623122486109,
+      -6.446940228300094,
+      -3.416756212266675
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "c2a7f2b6-d875-4554-8992-93a0b2a93c6d"
+  },
+  {
+    "type": "sphere",
+    "layer": "Box",
+    "title": "Box Pump",
+    "description": "test Box",
+    "link": "https:test.local",
+    "position": [
+      -1.400431725511081,
+      -6.446940228300102,
+      -1.0865090008908789
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "475adb8f-27b8-4657-9181-e21cb94acfdc"
+  },
+  {
+    "type": "sphere",
+    "layer": "Box",
+    "title": "Box Pump",
+    "description": "test Box",
+    "link": "https:test.local",
+    "position": [
+      -0.008105565329696196,
+      -6.446940228300095,
+      -1.918692988969546
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "8b86e5b8-34f1-44a0-be96-330d2c5a96e0"
+  },
+  {
+    "type": "sphere",
+    "layer": "Box",
+    "title": "Box Pump",
+    "description": "test Box",
+    "link": "https:test.local",
+    "position": [
+      1.4230859813553836,
+      -6.446940228300088,
+      -0.5939009660872265
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "9845aa27-4c80-4dbe-959d-839b0c9ef4cd"
+  },
+  {
+    "type": "sphere",
+    "layer": "Box",
+    "title": "Box Pump",
+    "description": "test Box",
+    "link": "https:test.local",
+    "position": [
+      -0.35654009789980057,
+      -6.446940228300094,
+      -3.3863865740922616
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "9bfef204-211e-410c-862c-76e571633a52"
+  },
+  {
+    "type": "sphere",
+    "layer": "Box",
+    "title": "Box Pump",
+    "description": "test Box",
+    "link": "https:test.local",
+    "position": [
+      7.207863224662322,
+      -11.946940109090804,
+      -4.824675203906762
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "caf35462-0707-45f0-9d00-d589f6be8439"
+  },
+  {
+    "type": "sphere",
+    "layer": "Box",
+    "title": "Box Pump",
+    "description": "test Box",
+    "link": "https:test.local",
+    "position": [
+      -1.9047611821960229,
+      -6.446940228300082,
+      3.4463813198924376
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "f7f9ca78-eb5b-4147-9ff3-03d7d5370cb4"
+  }
+]

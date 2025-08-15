@@ -1,0 +1,20 @@
+/* Lapisan vignette halus seperti Blender */
+#blenderVignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  /* radial gradient gelap di pinggir */
+  background: radial-gradient(ellipse at center,
+              rgba(0,0,0,0) 50%,
+              rgba(0,0,0,0.25) 90%);
+  mix-blend-mode: multiply;
+}
+
+/* jika butuh container penuh layar utk canvas */
+.viewer-wrap {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: #0b0d11; /* fallback */
+}

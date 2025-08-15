@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="dark"> <!-- force dark; remove this class if you prefer auto based on system -->
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}{% endblock %}</title>
+
+  <!-- Tailwind CDN -->
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Minimal custom style just for canvas sizing; everything else uses Tailwind utilities -->
+  <style>
+    #viewer { position: relative; height: calc(100vh - 64px); }
+  </style>
+
+  <!-- Three.js via import map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="bg-gray-950 text-gray-100 antialiased">
+  {% block content %}{% endblock %}
+
+  <!-- Dark mode toggle (optional) -->
+  <script>
+    (function(){
+      const btn = document.querySelector('[data-toggle-dark]');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    })();
+  </script>
+</body>
+</html>

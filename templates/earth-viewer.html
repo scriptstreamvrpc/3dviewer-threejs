@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Earth 3D Viewer — Google Maps + Three.js</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="/static/css/earth-viewer.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <div id="earthPanel">
+    <h3>Place 3D Object</h3>
+    <form id="earthForm">
+      <label>Type
+        <select id="shapeType">
+          <option value="sphere">Sphere</option>
+          <option value="box">Box</option>
+          <option value="cylinder">Cylinder</option>
+        </select>
+      </label>
+
+      <div class="row">
+        <label>Latitude
+          <input id="lat" type="number" step="0.000001" value="-6.175392" />
+        </label>
+        <label>Longitude
+          <input id="lng" type="number" step="0.000001" value="106.827153" />
+        </label>
+      </div>
+
+      <div class="row">
+        <label>Altitude (m)
+          <input id="altitude" type="number" step="1" value="30" />
+        </label>
+        <label>Size (m)
+          <input id="sizeMeters" type="number" step="0.5" value="6" />
+        </label>
+      </div>
+
+      <label>Title
+        <input id="title" placeholder="Object Title" />
+      </label>
+
+      <label>Description
+        <textarea id="description" rows="2" placeholder="Short description..."></textarea>
+      </label>
+
+      <label>Detail Link (URL)
+        <input id="link" placeholder="https://example.com/detail" />
+      </label>
+
+      <label style="display:flex;align-items:center;gap:.5rem;margin-top:10px;">
+        <input id="placeByClick" type="checkbox" />
+        Place by clicking the map
+      </label>
+
+      <button type="submit">Add Object</button>
+    </form>
+  </div>
+
+  <div id="toolbarHint">Tip: drag to pan, scroll to zoom, hold right-mouse to tilt/rotate.</div>
+
+  <!-- Entry point -->
+  <script type="module" src="/static/js/viewer/main-earth.js"></script>
+</body>
+</html>

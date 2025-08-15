@@ -1,0 +1,36 @@
+<div id="ui" class="absolute left-3 top-3 z-10 w-80 max-w-[92vw] rounded-2xl bg-gray-900/90 border border-gray-800 shadow-2xl p-4 space-y-3">
+  <h3 class="text-sm font-semibold uppercase tracking-wide text-gray-300">Add Object</h3>
+
+  <label class="block text-sm text-gray-300">Type
+    <select id="shapeType" class="mt-1 w-full rounded-xl bg-gray-800 border border-gray-700 text-gray-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      <option value="sphere">Sphere</option>
+      <option value="box">Box</option>
+      <option value="cylinder">Cylinder</option>
+    </select>
+  </label>
+
+  <label class="block text-sm text-gray-300">Layer
+    <input id="layerName" placeholder="e.g. sensors" class="mt-1 w-full rounded-xl bg-gray-800 border border-gray-700 text-gray-100 placeholder-gray-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+  </label>
+
+  <label class="block text-sm text-gray-300">Title
+    <input id="title" placeholder="e.g. Pump A" class="mt-1 w-full rounded-xl bg-gray-800 border border-gray-700 text-gray-100 placeholder-gray-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+  </label>
+
+  <label class="block text-sm text-gray-300">Description
+    <textarea id="description" rows="2" placeholder="Short info..." class="mt-1 w-full rounded-xl bg-gray-800 border border-gray-700 text-gray-100 placeholder-gray-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+  </label>
+
+  <label class="block text-sm text-gray-300">Detail Link (URL)
+    <input id="link" placeholder="https://example.com/detail" class="mt-1 w-full rounded-xl bg-gray-800 border border-gray-700 text-gray-100 placeholder-gray-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+  </label>
+
+  <p class="text-xs text-gray-400">Click a point on the model to place the object.</p>
+
+  <button id="togglePlace" class="w-full rounded-xl border border-indigo-600 bg-indigo-600/90 hover:bg-indigo-600 text-white px-4 py-2 text-sm font-medium transition">Placement: OFF</button>
+
+  <div class="my-3 border-t border-gray-800"></div>
+
+  <h3 class="text-sm font-semibold uppercase tracking-wide text-gray-300">Layers</h3>
+  <div id="layers" class="flex flex-wrap gap-2"></div>
+</div>

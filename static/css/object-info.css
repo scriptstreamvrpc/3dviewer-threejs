@@ -1,0 +1,29 @@
+#objectInfoPanel {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 280px;
+    background: rgba(30, 30, 30, 0.9);
+    color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: sans-serif;
+    z-index: 999;
+    display: none; /* default hidden */
+}
+
+#objectInfoPanel.visible {
+    display: block;
+}
+
+#objectInfoPanel h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    border-bottom: 1px solid #555;
+    padding-bottom: 5px;
+}
+
+#objectInfoPanel p {
+    margin: 5px 0;
+    font-size: 14px;
+}

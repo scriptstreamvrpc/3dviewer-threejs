@@ -1,0 +1,316 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Viewer – {{ model }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <style>
+    #viewer { position: relative; height: calc(100vh - 64px); }
+    #popup {
+      position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.95);
+      padding: 12px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      display: none; max-width: 320px;
+    }
+    #layers { display:flex; gap:8px; flex-wrap: wrap; }
+    .badge { padding: 2px 8px; border-radius: 999px; background: #eef; cursor: pointer; }
+  </style>
+
+  <!-- Three.js via import map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <a href="{{ url_for('index') }}" class="back">&larr; Back</a>
+    <h1>Viewer – {{ model }}</h1>
+  </header>
+
+  <div id="viewer">
+    <canvas id="c"></canvas>
+
+    <div id="ui" class="panel">
+      <h3>Add Object</h3>
+      <label>Type
+        <select id="shapeType">
+          <option value="sphere">Sphere</option>
+          <option value="box">Box</option>
+          <option value="cylinder">Cylinder</option>
+        </select>
+      </label>
+      <label>Layer
+        <input id="layerName" placeholder="e.g. sensors" />
+      </label>
+      <label>Title
+        <input id="title" placeholder="e.g. Pump A" />
+      </label>
+      <label>Description
+        <textarea id="description" rows="2" placeholder="Short info..."></textarea>
+      </label>
+      <label>Detail Link (URL)
+        <input id="link" placeholder="https://example.com/detail" />
+      </label>
+      <p>Click a point on the model to place the object.</p>
+      <button id="togglePlace">Placement: OFF</button>
+
+      <hr/>
+      <h3>Layers</h3>
+      <div id="layers"></div>
+    </div>
+
+    <div id="popup"></div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+    const modelName = {{ model|tojson }};
+    const apiBase = `/api/objects/${encodeURIComponent(modelName)}`;
+
+    const canvas = document.getElementById('c');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(devicePixelRatio);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf6f8fb);
+
+    const camera = new THREE.PerspectiveCamera(60, 2, 0.1, 2000);
+    camera.position.set(2, 2, 4);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 1.0);
+    hemi.position.set(0, 1, 0);
+    scene.add(hemi);
+
+    const dir = new THREE.DirectionalLight(0xffffff, 1.0);
+    dir.position.set(5, 10, 7);
+    scene.add(dir);
+
+    const grid = new THREE.GridHelper(50, 50);
+    grid.visible = false;
+    scene.add(grid);
+
+    // Setup loader + Draco support
+    const loader = new GLTFLoader();
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('https://www.gstatic.com/draco/v1/decoders/');
+    loader.setDRACOLoader(dracoLoader);
+
+    loader.load(`/uploads/${encodeURIComponent(modelName)}`, (gltf) => {
+      const root = gltf.scene;
+      root.traverse((n) => {
+        if (n.isMesh) {
+          n.castShadow = n.receiveShadow = true;
+        }
+      });
+      scene.add(root);
+      fitToObject(root);
+    }, undefined, (err) => {
+      console.error("GLB load error", err);
+    });
+
+    function onResize() {
+      const rect = canvas.getBoundingClientRect();
+      camera.aspect = rect.width / rect.height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(rect.width, rect.height, false);
+    }
+    window.addEventListener('resize', onResize);
+    onResize();
+
+    function animate() {
+      controls.update();
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    function fitToObject(obj) {
+      const box = new THREE.Box3().setFromObject(obj);
+      const size = box.getSize(new THREE.Vector3()).length();
+      const center = box.getCenter(new THREE.Vector3());
+
+      controls.reset();
+      obj.position.x += (obj.position.x - center.x);
+      obj.position.y += (obj.position.y - center.y);
+      obj.position.z += (obj.position.z - center.z);
+
+      camera.near = size / 100;
+      camera.far = size * 100;
+      camera.updateProjectionMatrix();
+
+      camera.position.copy(center);
+      camera.position.x += size / 2.0;
+      camera.position.y += size / 5.0;
+      camera.position.z += size / 2.0;
+      controls.target.copy(center);
+    }
+
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    let placing = false;
+
+    const togglePlaceBtn = document.getElementById('togglePlace');
+    togglePlaceBtn.addEventListener('click', () => {
+      placing = !placing;
+      togglePlaceBtn.textContent = `Placement: ${placing ? 'ON' : 'OFF'}`;
+      togglePlaceBtn.classList.toggle('active', placing);
+    });
+
+    const shapeTypeEl = document.getElementById('shapeType');
+    const layerNameEl = document.getElementById('layerName');
+    const titleEl = document.getElementById('title');
+    const descEl = document.getElementById('description');
+    const linkEl = document.getElementById('link');
+
+    const layersUI = document.getElementById('layers');
+    const popup = document.getElementById('popup');
+
+    const objectsGroup = new THREE.Group();
+    objectsGroup.name = 'AnnotationsRoot';
+    scene.add(objectsGroup);
+
+    async function loadObjects() {
+      const res = await fetch(apiBase);
+      const arr = await res.json();
+      for (const o of arr) {
+        addObjectToScene(o);
+      }
+      rebuildLayerToggles();
+    }
+    loadObjects();
+
+    function buildMeshByType(type, color = 0x2196f3) {
+      let geom;
+      if (type === 'sphere') geom = new THREE.SphereGeometry(0.1, 24, 16);
+      else if (type === 'box') geom = new THREE.BoxGeometry(0.18, 0.18, 0.18);
+      else if (type === 'cylinder') geom = new THREE.CylinderGeometry(0.1, 0.1, 0.2, 24);
+      else geom = new THREE.SphereGeometry(0.1, 24, 16);
+      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.1 });
+      return new THREE.Mesh(geom, mat);
+    }
+
+    function addObjectToScene(data) {
+      const mesh = buildMeshByType(data.type || 'sphere');
+      mesh.position.fromArray(data.position || [0,0,0]);
+      if (data.rotation) mesh.rotation.set(...data.rotation);
+      if (data.scale) mesh.scale.fromArray(data.scale);
+      mesh.userData = { ...data };
+      mesh.name = `obj_${data.id}`;
+      const layerIndex = (hashString((data.layer||'default')) % 31) + 1;
+      mesh.layers.set(layerIndex);
+      mesh.userData._layerIndex = layerIndex;
+      objectsGroup.add(mesh);
+    }
+
+    function worldPointFromClick(event) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      const targets = [];
+      scene.traverse(o => { if (o.isMesh && o.parent !== objectsGroup) targets.push(o); });
+      const hits = raycaster.intersectObjects(targets, true);
+      if (hits.length > 0) return hits[0].point;
+      return null;
+    }
+
+    renderer.domElement.addEventListener('click', async (e) => {
+      if (placing) {
+        const p = worldPointFromClick(e);
+        if (!p) return;
+        const payload = {
+          type: shapeTypeEl.value,
+          layer: (layerNameEl.value || 'default').trim(),
+          title: titleEl.value || 'Untitled',
+          description: descEl.value || '',
+          link: linkEl.value || '',
+          position: [p.x, p.y, p.z],
+          rotation: [0,0,0],
+          scale: [1,1,1]
+        };
+        const res = await fetch(apiBase, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+        const created = await res.json();
+        payload.id = created.id;
+        addObjectToScene(payload);
+        rebuildLayerToggles();
+      } else {
+        const rect = renderer.domElement.getBoundingClientRect();
+        mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(mouse, camera);
+        const hits = raycaster.intersectObjects(objectsGroup.children, true);
+        if (hits.length) {
+          showPopup(hits[0].object.userData);
+        } else {
+          popup.style.display = 'none';
+        }
+      }
+    });
+
+    function showPopup(data) {
+      popup.innerHTML = `
+        <strong>${escapeHtml(data.title || 'Object')}</strong><br/>
+        <small>Layer: ${escapeHtml(data.layer || 'default')}</small>
+        <p>${escapeHtml(data.description || '')}</p>
+        ${data.link ? `<p><a href="${encodeURI(data.link)}" target="_blank" rel="noopener">Open detail</a></p>` : ''}
+      `;
+      popup.style.display = 'block';
+    }
+
+    function rebuildLayerToggles() {
+      const names = new Set();
+      objectsGroup.children.forEach(m => names.add(m.userData.layer || 'default'));
+      layersUI.innerHTML = '';
+      names.forEach(name => {
+        const idx = (hashString(name) % 31) + 1;
+        const id = `layer-${idx}`;
+        const label = document.createElement('label');
+        label.className = 'badge';
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.id = id;
+        input.checked = true;
+        input.addEventListener('change', () => {
+          setLayerVisible(idx, input.checked);
+        });
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(' ' + name));
+        layersUI.appendChild(label);
+      });
+    }
+
+    function setLayerVisible(layerIndex, visible) {
+      objectsGroup.children.forEach(m => {
+        if (m.userData._layerIndex === layerIndex) m.visible = visible;
+      });
+    }
+
+    function hashString(s) {
+      let h = 0;
+      for (let i = 0; i < s.length; i++) {
+        h = ((h<<5)-h) + s.charCodeAt(i);
+        h |= 0;
+      }
+      return Math.abs(h);
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/[&<>"']/g, (m) => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Viewer – {{ model }}{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="/static/css/blender-view.css">
+<header class="h-16 flex items-center justify-between px-4 border-b border-gray-800 bg-gray-900/80 backdrop-blur-md">
+  <div class="flex items-center gap-3">
+    <a href="{{ url_for('index') }}" class="text-sm text-gray-300 hover:text-white inline-flex items-center gap-2">
+      <span class="text-xl">←</span>
+      <span>Back</span>
+    </a>
+  </div>
+  <h1 class="text-lg font-semibold text-gray-100">Viewer – {{ model }}</h1>
+  <button data-toggle-dark 
+    class="px-3 py-1.5 rounded-xl text-sm bg-gray-800 hover:bg-gray-700 text-gray-100 border border-gray-700">
+    Toggle Dark
+  </button>
+</header>
+
+<div id="viewer" class="relative bg-gray-900">
+  
+  <canvas id="c" class="block w-full h-full"></canvas>
+ <div id="blenderVignette"></div> <!-- vignette overlay -->
+
+  {% include "_viewer_panel.html" %}
+
+  {% include "_viewer_camera_control_panel.html" %}
+  {% include "_viewer_control.html" %}
+ 
+  <!-- Popup card -->
+  <div id="popup" class="hidden absolute top-3 right-3 max-w-xs rounded-2xl shadow-2xl border border-gray-800 bg-gray-900/95 p-4 text-gray-100"></div>
+</div>
+ <!-- Toolbar Mode -->
+    <div id="toolbar">
+        <button id="btnPan">Pan</button>
+        <button id="btnRotate">Rotate</button>
+        <button id="btnZoomIn">Zoom In</button>
+        <button id="btnZoomOut">Zoom Out</button>
+    </div>
+
+<!-- App script -->
+<script type="module" src="{{ url_for('static', filename='js/viewer.js') }}"></script>
+<script>
+  window.viewerConfig = { modelName: {{ model|tojson }} };
+</script>
+{% endblock %}

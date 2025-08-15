@@ -1,0 +1,347 @@
+[
+  {
+    "type": "sphere",
+    "layer": "bola",
+    "title": "Bola",
+    "description": "",
+    "link": "",
+    "position": [
+      -51.505103170013086,
+      21.176494675392405,
+      0.392871957261022
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "cb6757b7-4278-489a-864a-c082f66eb8f2"
+  },
+  {
+    "type": "sphere",
+    "layer": "bola",
+    "title": "Bola",
+    "description": "",
+    "link": "",
+    "position": [
+      -25.128886452583707,
+      -1.5072861394788077,
+      4.107981240953251
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "5cc5e4a2-36eb-4f79-ad14-3dd8cb5a4869"
+  },
+  {
+    "type": "sphere",
+    "layer": "bola",
+    "title": "Bola",
+    "description": "",
+    "link": "",
+    "position": [
+      -45.4407870393041,
+      41.438572481617086,
+      -5.811835952545742
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "1af98f43-a16e-4064-b206-b4e32ccf4c18"
+  },
+  {
+    "type": "sphere",
+    "layer": "bola",
+    "title": "Bola",
+    "description": "",
+    "link": "",
+    "position": [
+      20.705742484714854,
+      48.17545981537374,
+      8.742397717265106
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "3bcbe213-7be6-40c3-912e-a8797bf5ad06"
+  },
+  {
+    "type": "sphere",
+    "layer": "bola",
+    "title": "Bola",
+    "description": "",
+    "link": "",
+    "position": [
+      23.102585537151604,
+      59.50544424179084,
+      6.771210668528383
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "cb40015b-f901-4ad1-93ff-3e592d785fc9"
+  },
+  {
+    "type": "sphere",
+    "layer": "bola",
+    "title": "Bola",
+    "description": "",
+    "link": "",
+    "position": [
+      22.727608548840323,
+      59.4383071393775,
+      6.773614602466338
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "182b500a-8da0-49f9-95f7-68831253cdb8"
+  },
+  {
+    "type": "sphere",
+    "layer": "bola",
+    "title": "Bola",
+    "description": "",
+    "link": "",
+    "position": [
+      21.64026316603352,
+      56.199634155629326,
+      7.878785188944164
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "7e01e703-5272-4321-a456-513ec11f343b"
+  },
+  {
+    "type": "box",
+    "layer": "box",
+    "title": "box 1",
+    "description": "simple box",
+    "link": "#",
+    "position": [
+      26.271987812726515,
+      59.42647240613779,
+      6.59299918481603
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "c31d8fa2-2b68-4957-99b0-ddcd4cca8479"
+  },
+  {
+    "type": "box",
+    "layer": "box",
+    "title": "box 1",
+    "description": "simple box",
+    "link": "#",
+    "position": [
+      -0.3831072759647789,
+      72.04072891836127,
+      12.764073417279207
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "6f132d1f-b32f-4a3d-a9c0-83c767742ab4"
+  },
+  {
+    "type": "box",
+    "layer": "box",
+    "title": "box 1",
+    "description": "simple box",
+    "link": "#",
+    "position": [
+      18.34479997038848,
+      -28.944710159059397,
+      11.54152988475785
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "79d8103e-9d73-4d54-8d84-bb1fa3a31916"
+  },
+  {
+    "type": "box",
+    "layer": "box",
+    "title": "box 1",
+    "description": "simple box",
+    "link": "#",
+    "position": [
+      -48.71310991229153,
+      26.140896515593454,
+      0.02626627688803751
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "312b095d-0cbc-443c-9fb8-76b0ad78d28c"
+  },
+  {
+    "type": "box",
+    "layer": "box",
+    "title": "box 1",
+    "description": "simple box",
+    "link": "#",
+    "position": [
+      -53.838904517164664,
+      35.81354791797442,
+      -1.891064365568596
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "fece2f53-b103-49cb-b8a2-f4add29e2372"
+  },
+  {
+    "type": "box",
+    "layer": "box",
+    "title": "box 1",
+    "description": "simple box",
+    "link": "#",
+    "position": [
+      -31.67898470824958,
+      -36.37076641821696,
+      8.720719512234297
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "3ac90cee-3ae3-4234-9995-579236573af6"
+  },
+  {
+    "type": "box",
+    "layer": "box",
+    "title": "box 1",
+    "description": "simple box",
+    "link": "#",
+    "position": [
+      -31.67898470824958,
+      -36.37076641821696,
+      8.720719512234297
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "e4193357-007c-4e99-bbd8-e49b47cd194b"
+  },
+  {
+    "type": "box",
+    "layer": "box",
+    "title": "box 1",
+    "description": "simple box",
+    "link": "#",
+    "position": [
+      -18.042816347445623,
+      94.74822448546763,
+      4.805919650986283
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "b023175b-7dde-4014-a058-983e344e6d90"
+  }
+]

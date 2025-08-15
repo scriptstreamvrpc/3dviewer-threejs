@@ -1,0 +1,48 @@
+[
+  {
+    "type": "sphere",
+    "layer": "people",
+    "title": "people 1",
+    "description": "people fly",
+    "link": "",
+    "position": [
+      24.453198830581627,
+      -107.92701555340034,
+      16.864514981403318
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "07c81ec1-83bb-4b78-a484-3b6596e1def8"
+  },
+  {
+    "type": "sphere",
+    "layer": "people",
+    "title": "people 1",
+    "description": "people fly",
+    "link": "",
+    "position": [
+      -117.13916899582398,
+      -41.26573107281183,
+      -1.6736405187676553
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "id": "fa163f8e-8146-4446-bb43-568f9d4254d2"
+  }
+]

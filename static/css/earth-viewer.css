@@ -1,0 +1,78 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Noto Sans, "Apple Color Emoji","Segoe UI Emoji";
+}
+#map {
+  position: absolute;
+  inset: 0;
+}
+
+/* Panel kiri untuk form */
+#earthPanel {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  background: rgba(17, 24, 39, 0.92);
+  color: #e5e7eb;
+  border: 1px solid rgba(75, 85, 99, 0.6);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  z-index: 10;
+}
+#earthPanel h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+#earthPanel label {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+#earthPanel input,
+#earthPanel select,
+#earthPanel textarea {
+  width: 100%;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #374151;
+  background: #111827;
+  color: #e5e7eb;
+  padding: 8px 10px;
+  outline: none;
+}
+#earthPanel button {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  background: #4f46e5;
+  color: white;
+  border: 1px solid #6366f1;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#earthPanel .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#toolbarHint {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  padding: 8px 10px;
+  background: rgba(17, 24, 39, 0.85);
+  border: 1px solid rgba(75, 85, 99, 0.5);
+  color: #cbd5e1;
+  border-radius: 12px;
+  z-index: 10;
+  font-size: 12px;
+}
